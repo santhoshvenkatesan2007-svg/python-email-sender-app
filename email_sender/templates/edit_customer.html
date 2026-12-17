@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}
+Edit Customer details
+{% endblock %}
+
+{% block content %}
+<h2 class="text-center text-muted">Edit Customer Details</h2>
+
+<br>
+<form action="{{ url_for('route_bp.edit_customer') }}" method="POST">
+    <div class="card" style="width: 18rem; display: flex; justify-content: center; width: 60%; margin: 10px auto;">
+        <div class="card-body">
+            <h5 class="card-title">Edit Details</h5>
+            <br>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            
+            <div class="input-group mb-3">
+                <input type="hidden" value="{{ request.args.get('email', '')}}" name="old_email">
+            </div>
+            <div class="input-group mb-3">
+                <input type="text" name="new_name" value="{{ request.args.get('name', '') }}" class="form-control"
+                    placeholder="Name" aria-label="Name" aria-describedby="edit_name">
+            </div>
+            <div class="input-group mb-3">
+                <input type="email" class="form-control" name="new_email" value="{{ request.args.get('email', '') }}"
+                    placeholder="Email ID" aria-label="Email ID" aria-describedby="edit_email">
+            </div>
+            <button type="submit" class="btn btn-success">Update Details</button>
+        </div>
+    </div>
+</form>
+{% endblock %}

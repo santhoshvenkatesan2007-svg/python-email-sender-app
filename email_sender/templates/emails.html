@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %} Emails {% endblock %}
+
+{% block content %}
+
+<div style="display: flex; justify-content: center; width: 70%; margin: 0 auto;">
+
+    <main class="page">
+        <section class="card" aria-labelledby="page-title">
+            <div class="eyebrow">BULK EMAIL SENDER</div>
+            <h1 id="page-title">Send bulk emails to customers.</h1>
+            <p>Just type in the <strong>subject</strong> and <strong>message</strong> and click <strong>Send
+                    Emails</strong>.
+            </p>
+
+            <form method="post" action="{{ url_for('route_bp.send_messages') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label for="message">Subject</label>
+                <input id="message" name="message" type="text" placeholder="Email Subject" value="{{ request.form.get('message', '') }}"
+                    required maxlength="200">
+
+                <label for="body">Body</label>
+                <textarea id="body" name="body" placeholder="Write your body here..." required>{{ request.form.get('body', '')}}</textarea>
+
+                <div class="actions">
+                    <button class="send-button" type="submit">Send Emails</button>
+                    <button class="reset-button" type="reset">Clear form</button>
+                </div>
+            </form>
+
+        </section>
+    </main>
+</div>
+
+{% endblock %}

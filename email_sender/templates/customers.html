@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %} User Details {% endblock %}
+
+{% block content %}
+
+<br>
+<h3 class="text-center">Search Customers using Name or email id</h3>
+
+<form action="{{ url_for('route_bp.search_customer')}}" method="POST">
+    <div class="input-group mb-3"
+        style="display: flex; justify-content: center; width: 45%; margin: 10px auto;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <input type="search" class="form-control" placeholder="Search customers by their name or email id"
+            aria-label="Search customers by their name or email id" aria-describedby="button-addon2" name="query" required>
+
+        <button class="btn btn-success" type="submit" id="query">Search</button>
+
+        {% if query %}
+        <a href="{{ url_for('route_bp.customers') }}" class="btn btn-secondary">Clear</a>
+        {% endif %}
+    </div>
+</form>
+<br>
+{% if result %}
+<h3 class="text-center "></h3>
+<div class="border rounded-3 overflow-auto"
+    style="display: flex; justify-content: center; width: fit-content; margin: 0 auto; margin-top: 10px; margin-bottom: 10px;">
+    <table class="table table-primary table-striped table-bordered mb-0">
+        <thead>
+            <tr>
+                <th class="table-heading">Email ID</th>
+                <th class="table-heading">Name</th>
+                <th class="table-heading">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for customer in result %}
+            <tr>
+                <td>{{ customer[0] }}</td>
+                <td>{{ customer[1].capitalize() }}</td>
+                <td><a class="btn btn-sm btn-warning"
+                        href="{{ url_for('route_bp.edit_customer', name=customer[1], email=customer[0]) }}">Edit
+                        Customer Details</a> <br>
+                    <form action="{{ url_for('route_bp.delete_customer', email=customer[0]) }}" method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete Customer Details</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-center text-muted">No results for your search</p>
+{% endif %}
+
+<div style="display: flex; justify-content: center; width: 70%; margin: 0 auto;">
+    <main class="page">
+        <section class="card" aria-labelledby="page-title">
+            <h2 id="page-title">Add Customer Details</h2> <br>
+            <p><strong>Download</strong> Customer's data - <a href="{{ url_for('route_bp.download_data') }}" class="btn btn-sm btn-primary">Download</a></p> <br>
+            <p><strong>Upload</strong> Customer's data -
+                <form action="{{ url_for('route_bp.upload_data') }}" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="input-group">
+                        <input type="file" accept=".csv, .xlsx" class="form-control" name="customer_data" id="customer_data" aria-label="Upload" required>
+                        <button class="btn btn-danger" type="reset" id="customer_data_reset">Reset</button>
+                        <button class="btn btn-success" type="submit" id="customer_data_submit">Upload</button>
+                    </div>
+                </form>
+            </p>
+
+            <form method="post" action="{{ url_for('route_bp.add_customer') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label for="user_name">Name</label>
+                <input id="user_name" name="user_name" type="text" placeholder="User Name"
+                    value="{{ user_name|default('') }}" required maxlength="200">
+
+                <label for="email_id">Email</label>
+                <input id="email_id" name="email_id" type="email" placeholder="Email ID"
+                    value="{{ email_id|default('') }}" required>
+
+                <div class="actions">
+                    <button class="send-button" type="submit">Add User</button>
+                    <button class="reset-button" type="reset">Clear</button>
+                </div>
+            </form>
+
+        </section>
+    </main>
+</div>
+{% endblock %}
